@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  const REMOTE_API = 'https://rms-monster-api.onrender.com';
+  const REMOTE_API = 'https://rms-monster-api-1-4emn2ajhi-umang-aa3d.vercel.app';
 
   function showMsg(el, text, kind) {
     el.textContent = text;
@@ -93,9 +93,9 @@
       const idempotencyKey = generateUUID();
 
       // Determine endpoints order: on static domains like rms.monster, call Render API first
-      const isStaticHost = window.location.hostname.includes('rms.monster') || 
-                           window.location.hostname.includes('github.io') ||
-                           window.location.protocol === 'file:';
+      const isStaticHost = window.location.hostname.includes('rms.monster') ||
+        window.location.hostname.includes('github.io') ||
+        window.location.protocol === 'file:';
 
       const endpoints = isStaticHost ? [
         `${REMOTE_API}/api/v1/leads`,
